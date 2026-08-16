@@ -1,0 +1,38 @@
+<div class="timed-lorebooks" id="timed_lorebooks_container">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b data-i18n="Timed Lorebooks">Timed Lorebooks</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+        <div class="inline-drawer-content">
+            <div id="tlb_context_banner" class="tlb-banner" style="display: none;"></div>
+
+            <div id="tlb_main_controls">
+                <div class="tlb-anchor">
+                    <span class="tlb-muter" data-i18n="This chat's greeting:">This chat's greeting:</span>
+                    <span id="tlb_anchor_value">—</span>
+                </div>
+
+                <label class="tlb-label" for="tlb_greeting_select" data-i18n="Configure greeting:">Configure greeting:</label>
+                <select id="tlb_greeting_select" class="text_pole tlb-select"></select>
+
+                <div class="tlb-label" data-i18n="Lorebooks (active for the first N bot replies):">Lorebooks (active for the first N bot replies):</div>
+                <div id="tlb_world_list" class="tlb-world-list"></div>
+                <div id="tlb_add_world" class="menu_button">
+                    <i class="fa-solid fa-plus"></i>
+                    <span data-i18n="Add lorebook">Add lorebook</span>
+                </div>
+
+                <div class="tlb-separator"></div>
+                <div class="tlb-label" data-i18n="Current chat:">Current chat:</div>
+                <div id="tlb_status_list" class="tlb-status-list"></div>
+                <div id="tlb_reset_countdown" class="menu_button">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span data-i18n="Reset countdown for this chat">Reset countdown for this chat</span>
+                </div>
+            </div>
+
+            <div class="tlb-note" data-i18n="Note: lorebooks must be attached to the character card, activated globally, or linked as the chat lorebook. This extension only limits how long they stay in the prompt.">Note: lorebooks must be attached to the character card, activated globally, or linked as the chat lorebook. This extension only limits how long they stay in the prompt.</div>
+        </div>
+    </div>
+</div>

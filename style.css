@@ -1,0 +1,114 @@
+.timed-lorebooks .tlb-anchor {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 8px;
+}
+
+.timed-lorebooks .tlb-anchor .tlb-muter {
+    opacity: 0.7;
+}
+
+.timed-lorebooks #tlb_anchor_value {
+    font-style: italic;
+    word-break: break-word;
+}
+
+.timed-lorebooks .tlb-label {
+    display: block;
+    margin: 8px 0 4px;
+}
+
+.timed-lorebooks .tlb-select {
+    width: 100%;
+}
+
+.timed-lorebooks .tlb-world-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 4px 0;
+}
+
+.timed-lorebooks .tlb-world-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.timed-lorebooks .tlb-world-row select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.timed-lorebooks .tlb-world-n {
+    flex: 0 0 auto;
+    width: 4.5em;
+    text-align: center;
+}
+
+.timed-lorebooks .tlb-world-remove {
+    flex: 0 0 auto;
+}
+
+.timed-lorebooks .tlb-empty-hint,
+.timed-lorebooks .tlb-status-hint {
+    opacity: 0.6;
+    font-size: 0.95em;
+}
+
+.timed-lorebooks .tlb-separator {
+    border-top: 1px solid currentColor;
+    opacity: 0.15;
+    margin: 10px 0 4px;
+}
+
+.timed-lorebooks .tlb-status-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 4px 0;
+}
+
+.timed-lorebooks .tlb-status-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: baseline;
+}
+
+.timed-lorebooks .tlb-status-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.timed-lorebooks .tlb-status-state {
+    white-space: nowrap;
+}
+
+.timed-lorebooks .tlb-status-state.active {
+    color: #7bb661;
+}
+
+.timed-lorebooks .tlb-status-state.expired {
+    color: #c05050;
+    opacity: 0.85;
+}
+
+.timed-lorebooks .tlb-banner {
+    margin-bottom: 8px;
+}
+
+.timed-lorebooks .tlb-note {
+    opacity: 0.65;
+    font-size: 0.9em;
+    margin-top: 10px;
+}
+
+.timed-lorebooks #tlb_add_world,
+.timed-lorebooks #tlb_reset_countdown {
+    margin-top: 6px;
+    width: fit-content;
+}
