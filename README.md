@@ -33,9 +33,7 @@ Clone (or download and unpack) the repo into your user extensions folder:
 data/<user>/extensions/st-timed-lorebooks
 ```
 
-(e.g. `data/default-user/extensions/st-timed-lorebooks`), then reload the page.
-
-> Note: install it as a **user** extension (the default installer path). The global `third-party` location has a deeper URL path that this extension's imports don't target.
+(e.g. `data/default-user/extensions/st-timed-lorebooks`), then reload the page. Admins can also install it globally from the third-party menu — both locations are supported.
 
 ## Usage
 

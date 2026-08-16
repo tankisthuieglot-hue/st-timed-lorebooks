@@ -7,7 +7,6 @@
  * for the rest of the chat — without touching anything on disk.
  */
 
-import { extension_settings, getContext } from '../../../extensions.js';
 import {
     DEFAULT_N,
     MODULE_ID,
@@ -19,11 +18,23 @@ import {
     selectExpiredWorlds,
 } from './lib.js';
 
+/**
+ * Our own install route, derived from this module's URL:
+ * 'st-timed-lorebooks' for user extensions,
+ * 'third-party/st-timed-lorebooks' for global installs.
+ */
+const MODULE_ROUTE = decodeURIComponent(new URL('.', import.meta.url).pathname)
+    .replace(/^\/scripts\/extensions\//, '')
+    .replace(/\/+$/, '');
+
+// The SillyTavern extensions API lives at /scripts/extensions.js:
+// two levels up from a user extension's folder, three from third-party.
+const { extension_settings, getContext } = await import(
+    MODULE_ROUTE.startsWith('third-party/') ? '../../../extensions.js' : '../../extensions.js'
+);
+
 /** Key under `chat_metadata` for per-chat countdown state. */
 const METADATA_KEY = 'timed_lorebooks';
-
-/** Template is fetched by folder name; support both install locations. */
-const EXTENSION_FOLDERS = ['st-timed-lorebooks', 'third-party/st-timed-lorebooks'];
 
 const log = (...args) => console.debug('[TimedLorebooks]', ...args);
 
@@ -570,15 +581,7 @@ function wireEvents() {
 }
 
 async function loadSettingsTemplate() {
-    const ctx = getContext();
-    for (const name of EXTENSION_FOLDERS) {
-        try {
-            return await ctx.renderExtensionTemplateAsync(name, 'settings');
-        } catch {
-            // Try the other install path.
-        }
-    }
-    throw new Error('settings template not found');
+    return getContext().renderExtensionTemplateAsync(MODULE_ROUTE, 'settings');
 }
 
 jQuery(async () => {
